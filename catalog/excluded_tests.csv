@@ -1,0 +1,7 @@
+candidate_id,primitive_name,test,reason
+1121,cosine_similarity_q,test_cosine3.c,broken relative include in source package
+1322,angle_wrap_unsigned_q,test_properties.c,broken relative include in source package
+1323,angle_add_wrap_q,test_properties.c,broken relative include in source package
+1324,angle_sub_wrap_q,test_properties.c,broken relative include in source package
+1325,angle_midpoint_q,test_properties.c,broken relative include in source package
+1393,axis_angle_small_q,test.c,broken relative include in source package

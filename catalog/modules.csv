@@ -1,0 +1,25 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+170,tick_to_phase_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/0170_tick_to_phase_q,1,1,1,true,medium,source domain trigonometry
+351,rpm_from_ticks_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/0351_rpm_from_ticks_q,1,1,1,true,medium,fixed-point cross-domain name rule; inspect contract
+468,sine_lut_interp_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/0468_sine_lut_interp_q,1,1,0,true,medium,source domain trigonometry
+874,bezier_tangent2_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/0874_bezier_tangent2_q,1,1,1,true,medium,source domain trigonometry
+875,bezier_tangent3_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/0875_bezier_tangent3_q,1,1,1,true,medium,source domain trigonometry
+1121,cosine_similarity_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1121_cosine_similarity_q,1,1,1,false,medium,source domain trigonometry
+1321,angle_wrap_signed_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1321_angle_wrap_signed_q,1,1,2,false,medium,source domain trigonometry
+1322,angle_wrap_unsigned_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1322_angle_wrap_unsigned_q,1,1,2,false,medium,source domain trigonometry
+1323,angle_add_wrap_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1323_angle_add_wrap_q,1,1,2,false,medium,source domain trigonometry
+1324,angle_sub_wrap_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1324_angle_sub_wrap_q,1,1,2,false,medium,source domain trigonometry
+1325,angle_midpoint_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1325_angle_midpoint_q,1,1,2,false,medium,source domain trigonometry
+1332,angle_sector_center_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1332_angle_sector_center_q,1,1,2,false,medium,source domain trigonometry
+1348,circular_span_min_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/1348_circular_span_min_q,1,1,2,false,medium,fixed-point cross-domain name rule; inspect contract
+1386,tilt_angle_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1386_tilt_angle_q,1,1,2,false,medium,source domain trigonometry
+1393,axis_angle_small_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1393_axis_angle_small_q,1,1,2,false,medium,source domain trigonometry
+1466,stepper_steps_from_angle_i32,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/1466_stepper_steps_from_angle_i32,1,1,1,false,medium,source domain trigonometry
+2704,phase3_unbalance_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/2704_phase3_unbalance_q,1,1,0,false,medium,source domain trigonometry
+2770,stepper_stop_distance_steps_u32,geometry,vectors_shapes_and_intersections,products/families/geometry/vectors_shapes_and_intersections/2770_stepper_stop_distance_steps_u32,1,1,1,false,high,explicit operation-name cross-domain review
+3295,cpx_from_polar_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/3295_cpx_from_polar_q,1,1,1,false,medium,source domain trigonometry
+3311,cpx_phase_unwrap_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/3311_cpx_phase_unwrap_q,1,1,2,false,medium,source domain trigonometry
+3385,dds_index_to_phase_u32,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/3385_dds_index_to_phase_u32,1,1,0,false,medium,source domain trigonometry
+3681,sector_angle_center_q,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/3681_sector_angle_center_q,1,1,0,false,medium,source domain trigonometry
+3699,sector_quantize_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3699_sector_quantize_q,1,1,0,false,medium,fixed-point cross-domain name rule; inspect contract
+4235,time_since_timestamp_u64,trigonometry,angles_and_transforms,products/families/trigonometry/angles_and_transforms/4235_time_since_timestamp_u64,1,1,1,false,medium,source domain trigonometry
