@@ -227,7 +227,7 @@ An included declaration without a matching implementation in this project is not
 - Header description: No adjacent API description found.
 - Valid ranges, rounding, failure and aliasing behavior: consult the complete header and implementation; any behavior not explicitly specified remains undocumented and needs review.
 - Implementation: `src/support_pc_quat_normalize_q.c`
-- Test inventory: A direct call occurs in a preserved module test source; registration is conditional on module source availability and the test not requiring optional __int128.
+- Test inventory: No direct call was located by the current source inventory scan.
 - Per-API hardware result: NOT VERIFIED by the historical project-level marker; no API-isolated hardware check is recorded.
 
 ### `pc_rpm_from_ticks_q`

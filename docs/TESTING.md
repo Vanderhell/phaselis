@@ -13,12 +13,12 @@ ctest --test-dir build-release -C Release --output-on-failure
 
 ## Recorded host results (2026-11-23)
 
-- GCC Debug/Release: PASS / PASS.
-- Clang Debug/Release: PASS / PASS.
-- MSVC Debug/Release: NOT RUN / NOT RUN.
-- GCC ASan/UBSan: NOT RUN / NOT RUN on the current revision.
+- GCC 16.1.0 Debug/Release: PASS (52 / 52 CTest entries).
+- Clang 22.1.8 Debug/Release: PASS (52 / 52 CTest entries).
+- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
+- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
 - Root CTest C source files: 23.
-- Direct-call inventory: 18/31 names occur in root CTest source files; 20 have a direct call in preserved module test sources; 11 have no located direct call.
+- Direct-call inventory: 18/31 names occur in root CTest source files; 19 have a direct call in preserved module test sources; 12 have no located direct call.
 
 The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
 
