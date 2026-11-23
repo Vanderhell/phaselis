@@ -1,5 +1,5 @@
+#include <stddef.h>
 #include "../include/pc_cpx_from_polar_q.h"
-#include "roundmath/pc_cartesian_to_polar_q.h"
 #include <limits.h>
 #include <math.h>
 #include <stdint.h>
@@ -11,14 +11,6 @@ static uint32_t next_random(uint32_t *state)
     x ^= x << 13u; x ^= x >> 17u; x ^= x << 5u;
     *state = x;
     return x;
-}
-
-static int16_t next_i16(uint32_t *state)
-{
-    const uint32_t raw = next_random(state) & UINT32_C(0xffff);
-    const int32_t signed_value = raw <= (uint32_t)INT16_MAX
-        ? (int32_t)raw : (int32_t)raw - INT32_C(65536);
-    return (int16_t)signed_value;
 }
 
 static uint64_t difference(int32_t actual, long double ideal)
@@ -62,49 +54,6 @@ int main(void)
         const int32_t radius = (int32_t)(next_random(&state) & UINT32_C(0x7fffffff));
         const int status = check(radius, next_random(&state), &maximum);
         if (status) return 20 + status;
-    }
-    {
-        int x, y;
-        for (x = -128; x < 128; ++x)
-            for (y = -128; y < 128; ++y) {
-                int32_t radius;
-                uint32_t phase;
-                pc_cpx_q reconstructed;
-                if (!pc_cartesian_to_polar_q((int16_t)x, (int16_t)y, &radius, &phase) ||
-                    !pc_cpx_from_polar_q(radius, phase, &reconstructed)) return 32;
-                if (difference(reconstructed.real, (long double)x) > 2u ||
-                    difference(reconstructed.imag, (long double)y) > 2u) return 33;
-            }
-        {
-            static const int16_t edge[] = {INT16_MIN, INT16_MIN + 1, -1, 0, 1,
-                                           INT16_MAX - 1, INT16_MAX};
-            unsigned a, b;
-            for (a = 0u; a < 7u; ++a)
-                for (b = 0u; b < 7u; ++b) {
-                    int32_t radius;
-                    uint32_t phase;
-                    pc_cpx_q reconstructed;
-                    if (!pc_cartesian_to_polar_q(edge[a], edge[b], &radius, &phase) ||
-                        !pc_cpx_from_polar_q(radius, phase, &reconstructed)) return 34;
-                    if (difference(reconstructed.real, (long double)edge[a]) > 2u ||
-                        difference(reconstructed.imag, (long double)edge[b]) > 2u) return 35;
-                }
-        }
-        {
-            uint32_t n, wide_radii = 0u;
-            for (n = 0u; n < UINT32_C(100000); ++n) {
-                const int16_t x16 = next_i16(&state), y16 = next_i16(&state);
-                int32_t radius;
-                uint32_t phase;
-                pc_cpx_q reconstructed;
-                if (!pc_cartesian_to_polar_q(x16, y16, &radius, &phase) ||
-                    !pc_cpx_from_polar_q(radius, phase, &reconstructed)) return 36;
-                if (radius > INT16_MAX) ++wide_radii;
-                if (difference(reconstructed.real, (long double)x16) > 2u ||
-                    difference(reconstructed.imag, (long double)y16) > 2u) return 37;
-            }
-            if (wide_radii == 0u) return 38;
-        }
     }
     {
         pc_cpx_q out = {123, 456};

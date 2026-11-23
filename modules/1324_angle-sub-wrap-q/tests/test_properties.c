@@ -1,6 +1,6 @@
 #include "pc_angle_sub_wrap_q.h"
-#include "../../1321_rm_angle_wrap_signed_q/implementation/pc_angle_wrap_signed_q.h"
-#include "../../1323_rm_angle_add_wrap_q/implementation/pc_angle_add_wrap_q.h"
+#include "pc_angle_wrap_signed_q.h"
+#include "pc_angle_add_wrap_q.h"
 
 #include <limits.h>
 #include <stdint.h>

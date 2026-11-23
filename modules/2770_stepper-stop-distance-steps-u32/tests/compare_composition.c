@@ -1,5 +1,4 @@
 #include "pc_stepper_stop_distance_steps_u32.h"
-#include "roundmath/pc_distance_to_stop_q.h"
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -13,19 +12,26 @@ static uint32_t next(uint32_t *s)
 static int compare(int32_t v, int32_t a)
 {
     uint32_t direct = UINT32_C(0x12345678);
-    uint64_t q_distance = UINT64_C(0x12345678);
+    uint64_t expected = 0u;
+    int expected_ok = 1;
     const int direct_ok = pc_stepper_stop_distance_steps_u32(v, a, &direct);
-    const int q_ok = pc_distance_to_stop_q(v, a, &q_distance);
-    uint64_t composed = 0u;
-    int composed_ok = 0;
-    if (q_ok) {
-        composed = q_distance / UINT64_C(65536);
-        if (q_distance % UINT64_C(65536) != 0u) ++composed;
-        composed_ok = composed <= UINT32_MAX;
+    if (v != 0) {
+        uint64_t speed;
+        uint64_t numerator, denominator, quotient;
+        if (a <= 0) expected_ok = 0;
+        else {
+            speed = v < 0 ? (uint64_t)(-(int64_t)v) : (uint64_t)v;
+            numerator = speed * speed;
+            denominator = UINT64_C(2) * (uint64_t)(uint32_t)a * UINT64_C(65536);
+            quotient = numerator / denominator;
+            if (numerator % denominator != 0u) ++quotient;
+            expected = quotient;
+            if (expected > UINT32_MAX) expected_ok = 0;
+        }
     }
-    if (direct_ok != composed_ok) return 0;
-    if (!direct_ok) return direct == UINT32_C(0x12345678);
-    return direct == (uint32_t)composed;
+    if (direct_ok != expected_ok) return 0;
+    if (!expected_ok) return direct == UINT32_C(0x12345678);
+    return direct == (uint32_t)expected;
 }
 
 int main(void)

@@ -1,5 +1,4 @@
 #include "../include/pc_angle_sector_center_q.h"
-#include "roundmath/phase_to_tick_u32.h"
 
 #include <stdint.h>
 
@@ -21,10 +20,9 @@ static uint32_t reference(uint32_t index, uint32_t count)
 static int check(uint32_t index, uint32_t count)
 {
     uint32_t center = UINT32_C(0xdeadbeef);
-    uint32_t sector;
     if (!pc_angle_sector_center_q(index, count, &center)) return __LINE__;
     if (center != reference(index, count)) return __LINE__;
-    if (!pc_phase_to_tick_u32(center, count, &sector) || sector != index) return __LINE__;
+    if ((uint32_t)(((uint64_t)center * count) >> 32u) != index) return __LINE__;
     return 0;
 }
 

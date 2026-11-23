@@ -17,7 +17,10 @@ static int64_t normalize_residue(int32_t angle_q16)
 
 static int32_t residue_to_signed(int64_t residue)
 {
-    int64_t signed_value = residue - ANGLE_HALF_PERIOD;
+    int64_t signed_value = residue;
+    if (signed_value > ANGLE_HALF_PERIOD) {
+        signed_value -= ANGLE_PERIOD;
+    }
     return (int32_t)signed_value;
 }
 

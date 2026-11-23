@@ -11,7 +11,8 @@ static int32_t wrap_signed(int64_t residue)
 {
     int64_t value = residue % INT64_C(411775);
     if (value < 0) value += INT64_C(411775);
-    return (int32_t)(value - INT64_C(205887));
+    if (value > INT64_C(205887)) value -= INT64_C(411775);
+    return (int32_t)value;
 }
 
 int main(void)
@@ -32,8 +33,8 @@ int main(void)
     values[1] = wrap_signed(200000);
     values[2] = wrap_signed(400000);
     CHECK(pc_circular_span_min_q(values, 3u, &result));
-    CHECK(result.start_q16 == wrap_signed(194113));
-    CHECK(result.end_q16 == wrap_signed(405888));
+    CHECK(result.start_q16 == -11775);
+    CHECK(result.end_q16 == 200000);
     CHECK(result.width_q16 == 211775u);
 
     values[0] = INT32_MIN;
@@ -55,7 +56,7 @@ int main(void)
             int64_t input_residue = (int64_t)values[code] % INT64_C(411775);
             int64_t delta;
             if (input_residue < 0) input_residue += INT64_C(411775);
-            delta = (input_residue - ((int64_t)result.start_q16 + INT64_C(205887))) %
+            delta = (input_residue - (int64_t)result.start_q16) %
                     INT64_C(411775);
             if (delta < 0) delta += INT64_C(411775);
             CHECK((uint32_t)delta <= result.width_q16);
@@ -79,7 +80,7 @@ int main(void)
             int64_t residue = (int64_t)values[i] % INT64_C(411775);
             int64_t delta;
             if (residue < 0) residue += INT64_C(411775);
-            delta = (residue - ((int64_t)rotated.start_q16 + INT64_C(205887))) %
+            delta = (residue - (int64_t)rotated.start_q16) %
                     INT64_C(411775);
             if (delta < 0) delta += INT64_C(411775);
             CHECK((uint32_t)delta <= rotated.width_q16);

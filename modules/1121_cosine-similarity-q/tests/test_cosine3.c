@@ -1,8 +1,9 @@
+#include <stddef.h>
 #include <assert.h>
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/cosine_similarity3_q15.h"
+#include "pc_cosine_similarity3_q15.h"
 
 static uint32_t state=UINT32_C(0x1121c05e);
 static uint32_t next_u32(void){state^=state<<13;state^=state>>17;state^=state<<5;return state;}
