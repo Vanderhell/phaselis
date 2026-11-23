@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Phaselis — Angles, phase, trigonometry and stepper calculations"></p>
+<p align="center"><img src="assets/banner.svg" alt="Phaselis"></p>
 
 # Phaselis
 
-**Angles, phase, trigonometry and stepper calculations.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
