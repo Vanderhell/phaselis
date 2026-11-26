@@ -1,15 +1,21 @@
-# Phaselis Family Guide
+# Functional guide
 
-Project focus: Angles, phase, trigonometry and stepper calculations.
+Phaselis groups operations that map values onto periodic angular or phase domains, plus closely related vector and stepper calculations.
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+## Angles and sectors
 
-## Catalog families
+`angle_*`, `sector_*`, and `circular_span_min_q` wrap, combine, quantize, or summarize angular intervals. Several functions use signed Q16.16 radians; sector APIs use unsigned Q0.32 turns. These representations are not interchangeable without conversion.
 
-- `angles_and_transforms`: 20 candidate package(s).
-- `q_format_and_numeric`: 3 candidate package(s).
-- `vectors_shapes_and_intersections`: 1 candidate package(s).
+## Phase and periodic signals
 
-## Readiness
+`tick_to_phase_q`, `dds_index_to_phase_u32`, and `mod_phase_unwrap_i32` map integer positions to a phase ring or compute a shortest signed delta. `sine_lut_interp_q` interpolates caller-provided periodic table data. A modulo phase delta is not a general absolute-time comparison.
 
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+## Vectors, complex values, and quaternions
+
+`bearing2_q`, `q_hypot3`, vector normalization, tilt, complex rotation/phase conversion, and quaternion normalization work on caller-provided fixed-point values. Their scale and approximation details are documented per API; experimental suffixes are retained where their validation/contract status is not fully resolved.
+
+## Motion and timing
+
+Stepper conversion/stopping-distance, RPM-from-ticks, and timestamp-age APIs support motion-control calculations. The timestamp-age function uses ordinary non-wrapping `uint64_t` timestamps, not modular timer arithmetic.
+
+For exact signatures and public-header guarantees, see [API Reference](API_REFERENCE.md). Direct tests are not equivalent to full numerical oracle coverage; see [Testing](TESTING.md) and [Audit](AUDIT.md).

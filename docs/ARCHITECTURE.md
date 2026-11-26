@@ -1,20 +1,14 @@
-# Phaselis Architecture and integration
+# Architecture and integration
 
-## Project layout
+## Layout
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+- `include/phaselis/`: self-contained public headers and the `phaselis_cpx_q` value type.
+- `src/`: one implementation unit per callable API.
+- `tests/`: namespaced direct tests; `tests/legacy_include` and `tests/legacy_compat.h` support preserved module test sources only.
+- `modules/`: preserved original module packages and validation material. They are not installed by the product target.
 
-## CMake integration
+## Build integration
 
-```cmake
-add_subdirectory(path/to/phaselis)
-target_link_libraries(your_target PRIVATE phaselis)
-```
+The explicit CMake source list builds the static `phaselis` target, aliased as `Phaselis::Phaselis`. Tests are opt-in through `PHASELIS_BUILD_TESTS`; strict target-local warnings use `PHASELIS_STRICT_WARNINGS`. Install rules export a `PhaselisConfig.cmake` package for `find_package(Phaselis CONFIG REQUIRED)`.
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
-
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+For direct source integration, include only the headers required by the application and compile the matching implementation units. Public C headers use C++ linkage guards. The library does not require heap allocation or an operating-system service. Per-module dependency and stack analysis remains part of the unfinished full audit.

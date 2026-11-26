@@ -1,34 +1,43 @@
-# Phaselis Testing
+# Testing Phaselis
 
-## Reproduce the strict C99 host checks
+## Build and run
+
+Tests are optional when Phaselis is consumed as a dependency. Enable them explicitly for repository validation:
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DPHASELIS_BUILD_TESTS=ON -DPHASELIS_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+Release validation uses the same commands with a Release build directory and configuration. Test targets explicitly undefine `NDEBUG` so legacy assertions remain active in optimized builds. The added direct edge test uses explicit checks independent of `assert`.
 
-- GCC 16.1.0 Debug/Release: PASS (52 / 52 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (52 / 52 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 23.
-- Direct-call inventory: 18/31 names occur in root CTest source files; 19 have a direct call in preserved module test sources; 12 have no located direct call.
+## Current direct coverage
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+- Public callable APIs: 31.
+- Direct call sites located in enabled root or preserved module test programs: 31/31.
+- Root test programs: 24, including `tests/direct_api_edges.c`.
+- Preserved module test programs registered by CTest: 29; one archived test for an operation owned outside this API surface is not registered.
+- Public-header checks: 32 independent C translation units and one combined C++ translation unit.
+- Total CTest entries in the current configuration: 86.
 
-## ESP32-S3 evidence
+Direct-call presence establishes that each API is invoked by an automated test. It does not by itself establish full semantic or numerical coverage. `direct_api_edges.c` adds independent expected-value checks and failure-preservation cases for the 13 APIs previously lacking a located direct test.
 
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
+## Executed checks
 
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `PHASELIS_ALL13_PASS` — 13 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+| Toolchain | Configuration | Result |
+|---|---|---|
+| GCC 16.1.0 | Debug, strict warnings | PASS, 86/86 CTest |
+| GCC 16.1.0 | Release, strict warnings | PASS, 86/86 CTest |
+| Clang 22.1.8 (Windows GNU target) | Debug, strict warnings | PASS, 86/86 CTest |
+| Clang 22.1.8 (Windows GNU target) | Release, strict warnings | PASS, 86/86 CTest |
+| MSVC 19.42.34444 | Debug, strict warnings | PASS, 86/86 CTest |
+| MSVC 19.42.34444 | Release, strict warnings | PASS, 86/86 CTest |
+| AddressSanitizer | Clang 22.1.8 / MSVC ABI | PASS, 24/24 root test programs, all 31 implementation units linked |
+| UndefinedBehaviorSanitizer | Clang 22.1.8 / MSVC ABI | PASS, 24/24 root test programs, all 31 implementation units linked |
+
+The sanitizer runs were built with Clang's MSVC-compatible driver under the Visual Studio developer environment and executed all root test programs against the complete implementation archive. Preserved module-only programs and header-only compile tests were not part of those sanitizer runs. The CI workflow also requests GCC, Clang, MSVC, ASan and UBSan jobs. A configured workflow is not evidence that the remote jobs have executed; verify Actions on the final commit.
+
+## Scope limits
+
+No full independent mathematical audit or 100,000-case differential suite has been completed for every numerical API in this continuation. No current-revision ESP32-S3 API-level validation has been run. See [Audit](AUDIT.md) and [Performance](PERFORMANCE.md).

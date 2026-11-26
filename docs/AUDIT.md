@@ -1,17 +1,29 @@
-# Phaselis Audit register
+# Audit register
 
-## Scope and current evidence
+## Scope
 
-- Project scope: Angles, phase, trigonometry and stepper calculations.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 31.
-- Candidate package assignments: 24; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 23.
-- Direct-call scan: 18 root-test source, 19 preserved module-test source, 12 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+- Current callable public API inventory: **31** functions in `include/phaselis/`.
+- Public non-callable value type: `phaselis_cpx_q`.
+- Direct enabled test calls located: **31/31**.
+- Current revision ESP32-S3 coverage: **HW NOT VERIFIED**.
 
-## Remaining audit work
+The count is based on public declarations, checked against production definitions in `src/`; it does not use catalog package counts as an API count. Direct-call coverage is syntactic and enabled-test evidence, not proof of exhaustive semantic correctness. A normalized comparison against the prior committed source revision found implementation bodies unchanged for all 31 migrated callable APIs.
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 12 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+## Confirmed migration defects and corrections
+
+1. Three complex-value public headers referenced a removed `roundmath/phaselis_cpx_q.h` path and the phase-unwrapping source referenced a removed `roundmath/mod_phase_unwrap_i32.h` path. Added the public `phaselis/cpx_q.h` value-type header and changed dependencies to installed namespaced headers.
+2. The generated `q_div_round_even.h` and `mod_phase_unwrap_i32.h` contained self-referential macros, invalid trailing guards and misplaced C++ linkage closes. Replaced both facades with self-contained headers and balanced `extern "C"` blocks.
+3. CMake used generic option names, production source globbing and lacked an installable namespaced package. It now has an explicit source list, `Phaselis::Phaselis`, library-specific options, install/export package files and optional tests.
+4. Previous CTest archive wiring did not provide compatibility symbol mappings after namespacing. The current configuration builds preserved module tests against the namespaced library and keeps them enabled.
+
+No mathematical production algorithm change was made in this continuation. No reproduced production arithmetic defect is recorded.
+
+## Validation status
+
+- GCC 16.1.0 strict C99 Debug/Release: PASS, 86/86 CTest entries in each configuration.
+- Clang 22.1.8 Windows GNU target strict C99 Debug/Release: PASS, 86/86 each.
+- MSVC 19.42.34444 strict Debug/Release: PASS, 86/86 each.
+- Clang AddressSanitizer and UndefinedBehaviorSanitizer: PASS on all 24 root test programs, each linked against the full 31-unit library. Archived module tests were not included in the instrumented run.
+- Installed C and C++ `find_package(Phaselis)` consumers: PASS. Direct source integration for the quick-start module: PASS. Whole-archive link: PASS; 31 namespaced public symbols found.
+- GitHub Actions on the final commit: pending.
+- Full independent per-API contract review and broad differential suites: incomplete.

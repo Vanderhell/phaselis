@@ -33,13 +33,11 @@ jobs:
           flags=""
           if [ "$compiler" = gcc-asan ]; then compiler=gcc; flags="-fsanitize=address -fno-omit-frame-pointer"; fi
           if [ "$compiler" = gcc-ubsan ]; then compiler=gcc; flags="-fsanitize=undefined -fno-sanitize-recover=all"; fi
-          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
+          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DPHASELIS_STRICT_WARNINGS=ON -DPHASELIS_BUILD_TESTS=ON -DPHASELIS_BUILD_ARCHIVED_TESTS=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
       - name: Configure (MSVC)
         if: runner.os == 'Windows'
-        run: cmake -S . -B build -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON
+        run: cmake -S . -B build -DPHASELIS_STRICT_WARNINGS=ON -DPHASELIS_BUILD_TESTS=ON -DPHASELIS_BUILD_ARCHIVED_TESTS=ON
       - name: Build
         run: cmake --build build --config ${{ matrix.configuration }} --parallel 2
-      - name: Compile preserved module implementations
-        run: cmake --build build --config ${{ matrix.configuration }} --target phaselis_module_sources --parallel 2
       - name: Run tests
         run: ctest --test-dir build -C ${{ matrix.configuration }} --output-on-failure
