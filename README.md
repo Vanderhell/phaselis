@@ -53,7 +53,7 @@ For CMake integration, link `Phaselis::Phaselis` (or add this repository with `a
 
 ## Validation status
 
-The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/phaselis/actions). Local strict host builds currently pass for GCC, Clang, and MSVC in Debug and Release. Clang ASan/UBSan pass the 24 root test programs with all library implementation units linked; preserved module tests are not instrumented. Direct tests invoke all 31 callable APIs, while a complete independent mathematical audit remains in progress. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for evidence and limits.
+The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/phaselis/actions). Local strict host builds currently pass for GCC, Clang, and MSVC in Debug and Release (86/86 CTest tests per configuration). Clang ASan/UBSan pass the 24 root test programs with all library implementation units linked; preserved module tests are not instrumented. Direct tests invoke all 31 callable APIs, while a complete independent mathematical audit remains in progress. Historical module tests are preserved and enabled from `tests/oracle/legacy_modules/`. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for evidence and limits.
 
 ## Documentation
 

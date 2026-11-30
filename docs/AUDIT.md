@@ -6,6 +6,7 @@
 - Public non-callable value type: `phaselis_cpx_q`.
 - Direct enabled test calls located: **31/31**.
 - Current revision ESP32-S3 coverage: **HW NOT VERIFIED**.
+- Historical module packages and test sources are preserved under `tests/oracle/legacy_modules/`; they are not production modules.
 
 The count is based on public declarations, checked against production definitions in `src/`; it does not use catalog package counts as an API count. Direct-call coverage is syntactic and enabled-test evidence, not proof of exhaustive semantic correctness. A normalized comparison against the prior committed source revision found implementation bodies unchanged for all 31 migrated callable APIs.
 
@@ -26,4 +27,5 @@ No mathematical production algorithm change was made in this continuation. No re
 - Clang AddressSanitizer and UndefinedBehaviorSanitizer: PASS on all 24 root test programs, each linked against the full 31-unit library. Archived module tests were not included in the instrumented run.
 - Installed C and C++ `find_package(Phaselis)` consumers: PASS. Direct source integration for the quick-start module: PASS. Whole-archive link: PASS; 31 namespaced public symbols found.
 - GitHub Actions on the final commit: pending.
+- Post-relocation GCC, Clang (Windows GNU target), and MSVC Debug/Release each execute 86/86 tests successfully.
 - Full independent per-API contract review and broad differential suites: incomplete.

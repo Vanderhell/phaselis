@@ -186,14 +186,14 @@ if(PHASELIS_BUILD_TESTS)
       pc_tilt_angle_q=phaselis_tilt_angle_q
       pc_time_since_timestamp_u64=phaselis_time_since_timestamp_u64)
     file(GLOB_RECURSE PHASELIS_ARCHIVED_TESTS CONFIGURE_DEPENDS
-         "${CMAKE_CURRENT_SOURCE_DIR}/modules/*/tests/*.c")
+         "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules/*/tests/*.c")
     foreach(test_source IN LISTS PHASELIS_ARCHIVED_TESTS)
       file(READ "${test_source}" test_contents)
       if(test_contents MATCHES "pc_distance_to_stop_q")
         # This archived test belongs to a different owning API family.
         continue()
       endif()
-      file(RELATIVE_PATH relative_test "${CMAKE_CURRENT_SOURCE_DIR}/modules" "${test_source}")
+      file(RELATIVE_PATH relative_test "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules" "${test_source}")
       string(SHA1 test_hash "${relative_test}")
       string(SUBSTRING "${test_hash}" 0 12 test_id)
       set(test_target "phaselis_archived_${test_id}")
@@ -201,7 +201,7 @@ if(PHASELIS_BUILD_TESTS)
       target_link_libraries(${test_target} PRIVATE Phaselis::Phaselis)
       target_include_directories(${test_target} BEFORE PRIVATE
           "${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_include"
-          "${CMAKE_CURRENT_SOURCE_DIR}/modules")
+          "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules")
       target_compile_definitions(${test_target} PRIVATE ${PHASELIS_API_DEFINITIONS})
       target_compile_features(${test_target} PRIVATE c_std_99)
       if(PHASELIS_STRICT_WARNINGS)

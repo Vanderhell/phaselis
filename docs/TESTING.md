@@ -23,6 +23,8 @@ Release validation uses the same commands with a Release build directory and con
 
 Direct-call presence establishes that each API is invoked by an automated test. It does not by itself establish full semantic or numerical coverage. `direct_api_edges.c` adds independent expected-value checks and failure-preservation cases for the 13 APIs previously lacking a located direct test.
 
+The original module packages and their validation sources are preserved under `tests/oracle/legacy_modules/`. CMake registers their applicable test programs from that location; this preserves the test evidence without shipping the historical packages as production modules. The archived package copy is retained in the PrimitiveCore internal research archive.
+
 ## Executed checks
 
 | Toolchain | Configuration | Result |
@@ -36,7 +38,7 @@ Direct-call presence establishes that each API is invoked by an automated test. 
 | AddressSanitizer | Clang 22.1.8 / MSVC ABI | PASS, 24/24 root test programs, all 31 implementation units linked |
 | UndefinedBehaviorSanitizer | Clang 22.1.8 / MSVC ABI | PASS, 24/24 root test programs, all 31 implementation units linked |
 
-The sanitizer runs were built with Clang's MSVC-compatible driver under the Visual Studio developer environment and executed all root test programs against the complete implementation archive. Preserved module-only programs and header-only compile tests were not part of those sanitizer runs. The CI workflow also requests GCC, Clang, MSVC, ASan and UBSan jobs. A configured workflow is not evidence that the remote jobs have executed; verify Actions on the final commit.
+The sanitizer runs were built with Clang's MSVC-compatible driver under the Visual Studio developer environment and executed all root test programs against the complete implementation archive. Preserved module-only programs and header-only compile tests were not part of those sanitizer runs. The source relocation did not modify production implementations or root sanitizer inputs. The CI workflow also requests GCC, Clang, MSVC, ASan and UBSan jobs. A configured workflow is not evidence that the remote jobs have executed; verify Actions on the final commit.
 
 ## Scope limits
 
