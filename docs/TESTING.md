@@ -29,6 +29,8 @@ The original module packages and validation sources are preserved under `tests/o
 
 `tests/phaselis_sine_lut_interp_q_differential.c` adds 100,000 fixed-seed cases against a separate long-double interpolation oracle, plus phase wrap, signed extrema, nearest-even positive/negative ties, NULL/zero-count errors, and unchanged-output checks. In the current GCC 16.1 strict C99 Release configuration, the full registered suite passed **88/88** (29.23 s). This test observed exact agreement on its cases; that is corpus evidence, not a proven global error bound. Current-revision Debug, Clang, MSVC, sanitizers, remote CI, and ESP32-S3 have not been rerun for this addition.
 
+The pushed commit `0a57594ca24859894f668a39be3bc8d6d83fd194` triggered [GitHub Actions run 46444708178](https://github.com/Vanderhell/phaselis/actions/runs/46444708178). All eight jobs failed before starting any steps (zero steps), so remote CI is blocked and did not execute tests.
+
 ## Executed checks
 
 | Toolchain | Configuration | Result |
