@@ -64,32 +64,28 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/bezier_tangent2_q.h`
 - Declaration: `phaselis_bezier_tangent2_q(int16_t p0,int16_t p1,int16_t p2,uint32_t t,int32_t*out_q15);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Computes the derivative of a quadratic B?zier curve at normalized parameter `t_q0_16` in `[0, 65536]`, returning the tangent in the input coordinate scale. Uses signed integer arithmetic with nearest-even division. Null output or out-of-range `t` returns false without writing.
 - Direct test source(s): `tests/bezier_tangent2_q_test.c`
 
 ## `phaselis_bezier_tangent3_q`
 
 - Header: `include/phaselis/bezier_tangent3_q.h`
 - Declaration: `phaselis_bezier_tangent3_q(int16_t p0,int16_t p1,int16_t p2,int16_t p3,uint32_t t,int32_t*out);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Computes the derivative of a cubic B?zier curve at normalized parameter `t_q0_16` in `[0, 65536]`, returning the tangent in the input coordinate scale. Uses signed widened integer intermediates with nearest-even division. Null output or out-of-range `t` returns false without writing.
 - Direct test source(s): `tests/bezier_tangent3_q_test.c`
 
 ## `phaselis_circular_span_min_q`
 
 - Header: `include/phaselis/circular_span_min_q.h`
 - Declaration: `phaselis_circular_span_min_q(const int32_t *angles_q16, uint8_t count, phaselis_circular_span_min_q_result *result);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Finds the minimum-width circular arc containing 1..64 signed Q16.16 radian codes, using period 411775 raw codes. Returns start/end on the selected forward arc and its raw-code width; equal-width choices use the smallest signed start. Null pointers or invalid count return false without changing the result.
 - Direct test source(s): `tests/circular_span_min_q_driver.c`, `tests/circular_span_min_q_test_properties.c`
 
 ## `phaselis_cosine_similarity3_q15_experiment`
 
 - Header: `include/phaselis/cosine_similarity3_q15_experiment.h`
 - Declaration: `phaselis_cosine_similarity3_q15_experiment(int32_t ax,int32_t ay,int32_t az, int32_t bx,int32_t by,int32_t bz, int32_t *cosine_q15);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Computes a Q15 cosine estimate for two nonzero int32 3D vectors by normalizing both to Q15, taking the dot product, and clamping the result to `[-32768, 32768]`. A null output, zero vector, or failed normalization returns false without writing output. Accuracy is limited by the intermediate Q15 normalization; no global error bound is claimed.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_cpx_from_polar_q`
@@ -132,16 +128,14 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/phase3_unbalance_q_experiment.h`
 - Declaration: `phaselis_phase3_unbalance_q_experiment(uint32_t phase_a, uint32_t phase_b, uint32_t phase_c, uint32_t *out_q16);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Computes the maximum phase magnitude deviation fraction `max_i |3*phase_i - (a+b+c)| / (a+b+c)` as unsigned Q16.16 using nearest-even rounding. Requires nonzero total and nonnull output; invalid inputs return false without changing output. Inputs are unsigned magnitudes; the result is a ratio, not an angle.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_q_div_round_even`
 
 - Header: `include/phaselis/q_div_round_even.h`
 - Declaration: `phaselis_q_div_round_even(int32_t a, int32_t b, unsigned fractional_bits, int32_t *quotient);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Computes `(a * 2^fractional_bits) / b` as int32 with nearest-even rounding, including negative values. Requires `b != 0`, `fractional_bits` in `[0,31]`, and nonnull output. If the rounded quotient is outside int32, returns false and preserves output.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_q_hypot3`
@@ -155,8 +149,7 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/q_normalize_vector3_experiment.h`
 - Declaration: `phaselis_q_normalize_vector3_experiment(int32_t x,int32_t y,int32_t z,int32_t *x_q15,int32_t *y_q15,int32_t *z_q15);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Normalizes a nonzero signed int32 3D vector to three Q15 components using widened integer norm and nearest-even component division. Requires three nonnull, pairwise-distinct output pointers; invalid pointers, zero input, or failed intermediate calculation return false without writes. The current API is explicitly marked experimental; its observed component accuracy is corpus-dependent and no global error bound is claimed.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_quat_normalize_q`
