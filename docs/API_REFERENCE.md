@@ -148,8 +148,7 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/q_hypot3.h`
 - Declaration: `phaselis_q_hypot3(int32_t x, int32_t y, int32_t z, int32_t *out);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Computes the nearest-even integer Euclidean norm `sqrt(x*x + y*y + z*z)` for same-scale signed int32 inputs. Returns false for a null output or if the rounded norm exceeds `INT32_MAX`; failure leaves output unchanged. Squaring and summation use widened unsigned intermediates.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_q_normalize_vector3_experiment`
@@ -164,8 +163,7 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/quat_normalize_q.h`
 - Declaration: `phaselis_quat_normalize_q(const int32_t input_q1_30[4], int32_t output_q1_30[4]);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Normalizes a four-component scalar-first signed Q1.30 quaternion into Q1.30. Zero input or null pointers return false without writes. The implementation stages all output components before storing, so exact in-place normalization is supported; component scaling and square-root division use integer arithmetic.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_rpm_from_ticks_q`
@@ -179,8 +177,7 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/sector_angle_center_q.h`
 - Declaration: `phaselis_sector_angle_center_q(uint32_t start_turns_q0_32, uint32_t end_turns_q0_32, uint32_t *center_turns_q0_32);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Returns the midpoint of the counterclockwise Q0.32 phase arc from `start_turns_q0_32` to `end_turns_q0_32`, where the unsigned subtraction defines the forward span modulo one turn. The midpoint is `start + floor(span/2)` modulo 2^32. Only a null output is invalid; failure preserves output.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_sector_quantize_q`
@@ -222,8 +219,7 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/tilt_angle_q.h`
 - Declaration: `phaselis_tilt_angle_q(const int32_t vector_q1_30[3], uint32_t *tilt_turns_q0_32);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Returns the directed angle from +Z to a signed Q1.30 3D vector as unsigned Q0.32 turns. Each component must lie in `[-2^30, 2^30]`; the zero vector and null pointers fail without modifying output. Positive/negative Z axes map to 0/half-turn respectively; other vectors use integer norm and bearing helpers.
 - Direct test source(s): `tests/tilt_angle_q_driver.c`, `tests/tilt_angle_q_test.c`
 
 ## `phaselis_time_since_timestamp_u64`
