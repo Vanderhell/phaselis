@@ -50,16 +50,14 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/axis_angle_small_q.h`
 - Declaration: `phaselis_axis_angle_small_q(const int32_t axis_q1_30[3],int32_t angle_rad_q16_16, int32_t quaternion_q1_30[4]);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Forms and normalizes a scalar-first Q1.30 quaternion from a first-order small axis-angle delta. The signed angle is Q16.16 radians with absolute raw value at most 655; the Q1.30 axis must be within 2 integer codes of unit magnitude and each component in `[-2^30, 2^30]`. Null pointers, invalid axis/angle, or failed helper arithmetic return false before writing the four outputs.
 - Direct test source(s): `tests/axis_angle_small_q_driver.c`
 
 ## `phaselis_bearing2_q`
 
 - Header: `include/phaselis/bearing2_q.h`
 - Declaration: `phaselis_bearing2_q(int32_t origin_x, int32_t origin_y, int32_t target_x, int32_t target_y, uint32_t *bearing_turns_q0_32);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Returns the counterclockwise bearing from `(origin_x, origin_y)` to `(target_x, target_y)` as an approximate Q0.32 turn phase, computed by integer CORDIC. Coincident points map to phase zero. A null output returns false without writing; widened coordinate differences cover the full int32 endpoint range.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_bezier_tangent2_q`
@@ -98,16 +96,14 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/cpx_from_polar_q.h`
 - Declaration: `phaselis_cpx_from_polar_q(int32_t radius, uint32_t phase_turns_q0_32, phaselis_cpx_q *result);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Converts a nonnegative signed int32 radius and an unsigned Q0.32 turn phase into same-scale signed int32 real/imaginary components using the local CORDIC rotation. Rejects negative radius or null output; a rotation result that cannot fit int32 also fails. The output is assigned only after the temporary result succeeds, so failure preserves it.
 - Direct test source(s): `tests/cpx_from_polar_q_from_polar.c`
 
 ## `phaselis_cpx_phase_unwrap_q`
 
 - Header: `include/phaselis/cpx_phase_unwrap_q.h`
 - Declaration: `phaselis_cpx_phase_unwrap_q(phaselis_cpx_q sample, phaselis_cpx_phase_unwrap_state_q *state);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Maintains continuous approximate Q0.32 turn phase for nonzero complex samples. State must be zero-initialized. The first valid sample initializes it; later samples add the shortest signed modular phase delta. A zero vector, invalid initialized flag, antipodal transition, null state, or int64 accumulation overflow fails without modifying state.
 - Direct test source(s): `tests/cpx_phase_unwrap_q_differential.c`, `tests/cpx_phase_unwrap_q_test_phase_unwrap.c`
 
 ## `phaselis_cpx_rotate_q`
@@ -122,8 +118,7 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/dds_index_to_phase_u32.h`
 - Declaration: `phaselis_dds_index_to_phase_u32(uint32_t index, uint32_t count, uint32_t *phase_q0_32);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Maps `index` in `[0, count)` to the start phase of an equal-width bin using `floor(index * 2^32 / count)`. Requires nonnull output and nonzero count; invalid inputs return false and preserve output.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_mod_phase_unwrap_i32`
