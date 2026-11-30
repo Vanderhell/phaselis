@@ -16,10 +16,10 @@ Release validation uses the same commands with a Release build directory and con
 
 - Public callable APIs: 31.
 - Direct call sites located in enabled root or preserved module test programs: 31/31.
-- Root test programs: 25, including `tests/direct_api_edges.c` and the sine-table differential test.
+- Root test programs: 26, including `tests/direct_api_edges.c`, the sine-table differential test, and the complex-rotation differential test.
 - Preserved module test programs registered by CTest: 29; one archived test for an operation owned outside this API surface is not registered.
 - Public-header checks: 32 independent C translation units and one combined C++ translation unit.
-- Total CTest entries: prior records list 86; the current full suite has 88.
+- Total CTest entries: prior records list 86; the current full suite has 89.
 
 Direct-call presence establishes that each API is invoked by an automated test. It does not by itself establish full semantic or numerical coverage. `direct_api_edges.c` adds independent expected-value checks and failure-preservation cases for the 13 APIs previously lacking a located direct test.
 
@@ -49,3 +49,7 @@ The sanitizer runs were built with Clang's MSVC-compatible driver under the Visu
 ## Scope limits
 
 No full independent mathematical audit or 100,000-case differential suite has been completed for every numerical API in this continuation. No current-revision ESP32-S3 API-level validation has been run. See [Audit](AUDIT.md) and [Performance](PERFORMANCE.md).
+
+### Current continuation validation: complex rotation
+
+`tests/cpx_rotate_q_differential.c` directly checks the Phaselis CORDIC rotation with 100,000 fixed-seed full-int32 complex vectors, signed-boundary combinations, nine phase landmarks, in-place aliasing, NULL inputs, and output preservation on failure. The independent long-double sine/cosine oracle observed at most 64 component codes of error; that threshold is measured on this corpus, not a proven global bound. The test is enabled in CMake/CTest and links libm only for the test executable on Unix. GCC 16.1 strict C99 Release passed the full current suite, 89/89 CTest entries (30.32 s).

@@ -120,9 +120,9 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/cpx_rotate_q.h`
 - Declaration: `phaselis_cpx_rotate_q(const phaselis_cpx_q *input, uint32_t angle_turns_q0_32, phaselis_cpx_q *output);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
-- Direct test source(s): `tests/direct_api_edges.c`
+- Rotates same-scale signed int32 complex components counterclockwise by unsigned Q0.32 turns using fixed-point CORDIC.
+- Returns false for null input/output or when a rounded result cannot fit int32; failure preserves output. Exact input/output aliasing is supported.
+- Direct test source(s): `tests/cpx_rotate_q_differential.c`, `tests/direct_api_edges.c`; the differential corpus contains 100,000 seeded full-range cases and boundary/axis cases against long-double sine/cosine references, with a measured maximum component error of at most 64 raw codes on that corpus (not a global bound).
 
 ## `phaselis_dds_index_to_phase_u32`
 
