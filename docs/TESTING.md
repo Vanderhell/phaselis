@@ -16,14 +16,18 @@ Release validation uses the same commands with a Release build directory and con
 
 - Public callable APIs: 31.
 - Direct call sites located in enabled root or preserved module test programs: 31/31.
-- Root test programs: 24, including `tests/direct_api_edges.c`.
+- Root test programs: 25, including `tests/direct_api_edges.c` and the sine-table differential test.
 - Preserved module test programs registered by CTest: 29; one archived test for an operation owned outside this API surface is not registered.
 - Public-header checks: 32 independent C translation units and one combined C++ translation unit.
-- Total CTest entries in the current configuration: 86.
+- Total CTest entries: prior records list 86; the current full suite has 88.
 
 Direct-call presence establishes that each API is invoked by an automated test. It does not by itself establish full semantic or numerical coverage. `direct_api_edges.c` adds independent expected-value checks and failure-preservation cases for the 13 APIs previously lacking a located direct test.
 
 The original module packages and validation sources are preserved under `tests/oracle/legacy_modules/`. CMake registers their applicable test programs from that location; these files remain outside the production modules.
+
+### Current continuation validation: periodic sine-table interpolation
+
+`tests/phaselis_sine_lut_interp_q_differential.c` adds 100,000 fixed-seed cases against a separate long-double interpolation oracle, plus phase wrap, signed extrema, nearest-even positive/negative ties, NULL/zero-count errors, and unchanged-output checks. In the current GCC 16.1 strict C99 Release configuration, the full registered suite passed **88/88** (29.23 s). This test observed exact agreement on its cases; that is corpus evidence, not a proven global error bound. Current-revision Debug, Clang, MSVC, sanitizers, remote CI, and ESP32-S3 have not been rerun for this addition.
 
 ## Executed checks
 

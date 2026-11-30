@@ -208,9 +208,8 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/sine_lut_interp_q.h`
 - Declaration: `phaselis_sine_lut_interp_q(const int32_t *table,uint32_t count,uint32_t phase_q0_32,int32_t *value);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
-- Direct test source(s): `tests/direct_api_edges.c`
+- Contract: Uniform periodic table interpolation at position `phase_q0_32 * count / 2^32`, wrapping the final sample to the first. Requires count > 0 and count valid table entries. Rounds nearest, ties-to-even. NULL pointers or zero count fail without changing output.
+- Direct test source(s): `tests/direct_api_edges.c`, `tests/phaselis_sine_lut_interp_q_differential.c`
 
 ## `phaselis_stepper_steps_from_angle_i32`
 
