@@ -8,48 +8,42 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/angle_add_wrap_q.h`
 - Declaration: `phaselis_angle_add_wrap_q(int32_t a_q16, int32_t b_q16, int32_t *sum_q16);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Adds signed Q16.16 radian codes in int64 and wraps the sum to the raw interval `[-205887, 205888)` (period 411775). A null result returns false without writing; output may alias either scalar input.
 - Direct test source(s): `tests/angle_add_wrap_q_driver.c`
 
 ## `phaselis_angle_midpoint_q`
 
 - Header: `include/phaselis/angle_midpoint_q.h`
 - Declaration: `phaselis_angle_midpoint_q(int32_t a_q16, int32_t b_q16, int32_t *midpoint_q16);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Returns the floor-rounded shortest-arc midpoint of two signed Q16.16 radian codes, using the raw wrap interval `[-205887, 205888)`. A null output returns false without writing.
 - Direct test source(s): `tests/angle_midpoint_q_driver.c`
 
 ## `phaselis_angle_sector_center_q`
 
 - Header: `include/phaselis/angle_sector_center_q.h`
 - Declaration: `phaselis_angle_sector_center_q(uint32_t sector_index, uint32_t sector_count, uint32_t *center_phase_q0_32);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Returns the nearest Q0.32 turn code for the center phase `(sector_index + 1/2) / sector_count`. Requires nonnull output, nonzero count, and `sector_index < sector_count`; invalid calls return false without changing output. Integer rounding is nearest, ties-to-even.
 - Direct test source(s): `tests/angle_sector_center_q_driver.c`, `tests/angle_sector_center_q_test_properties.c`
 
 ## `phaselis_angle_sub_wrap_q`
 
 - Header: `include/phaselis/angle_sub_wrap_q.h`
 - Declaration: `phaselis_angle_sub_wrap_q(int32_t a_q16, int32_t b_q16, int32_t *difference_q16);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Subtracts signed Q16.16 radian codes in int64 and wraps the difference to `[-205887, 205888)` (period 411775). A null result returns false without writing; output may alias either scalar input.
 - Direct test source(s): `tests/angle_sub_wrap_q_driver.c`
 
 ## `phaselis_angle_wrap_signed_q`
 
 - Header: `include/phaselis/angle_wrap_signed_q.h`
 - Declaration: `phaselis_angle_wrap_signed_q(int32_t angle_q16, int32_t *wrapped_q16);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Wraps a signed Q16.16 radian code to `[-205887, 205888)` using period 411775. A null output returns false without writing.
 - Direct test source(s): `tests/angle_wrap_signed_q_driver.c`, `tests/angle_wrap_signed_q_test_properties.c`
 
 ## `phaselis_angle_wrap_unsigned_q`
 
 - Header: `include/phaselis/angle_wrap_unsigned_q.h`
 - Declaration: `phaselis_angle_wrap_unsigned_q(int32_t angle_q16, int32_t *wrapped_q16);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Wraps a signed Q16.16 radian code to the nonnegative raw interval `[0, 411775)` using period 411775. A null output returns false without writing.
 - Direct test source(s): `tests/angle_wrap_unsigned_q_driver.c`
 
 ## `phaselis_axis_angle_small_q`
