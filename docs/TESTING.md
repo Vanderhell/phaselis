@@ -23,7 +23,7 @@ Release validation uses the same commands with a Release build directory and con
 
 Direct-call presence establishes that each API is invoked by an automated test. It does not by itself establish full semantic or numerical coverage. `direct_api_edges.c` adds independent expected-value checks and failure-preservation cases for the 13 APIs previously lacking a located direct test.
 
-The original module packages and their validation sources are preserved under `tests/oracle/legacy_modules/`. CMake registers their applicable test programs from that location; this preserves the test evidence without shipping the historical packages as production modules. The archived package copy is retained in the PrimitiveCore internal research archive.
+The original module packages and validation sources are preserved under `tests/oracle/legacy_modules/`. CMake registers their applicable test programs from that location; these files remain outside the production modules.
 
 ## Executed checks
 

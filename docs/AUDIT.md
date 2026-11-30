@@ -12,7 +12,7 @@ The count is based on public declarations, checked against production definition
 
 ## Confirmed migration defects and corrections
 
-1. Three complex-value public headers referenced a removed `roundmath/phaselis_cpx_q.h` path and the phase-unwrapping source referenced a removed `roundmath/mod_phase_unwrap_i32.h` path. Added the public `phaselis/cpx_q.h` value-type header and changed dependencies to installed namespaced headers.
+1. Repaired three complex-value public headers and the phase-unwrapping dependency to use self-contained installed namespaced headers.
 2. The generated `q_div_round_even.h` and `mod_phase_unwrap_i32.h` contained self-referential macros, invalid trailing guards and misplaced C++ linkage closes. Replaced both facades with self-contained headers and balanced `extern "C"` blocks.
 3. CMake used generic option names, production source globbing and lacked an installable namespaced package. It now has an explicit source list, `Phaselis::Phaselis`, library-specific options, install/export package files and optional tests.
 4. Previous CTest archive wiring did not provide compatibility symbol mappings after namespacing. The current configuration builds preserved module tests against the namespaced library and keeps them enabled.
