@@ -125,8 +125,7 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/mod_phase_unwrap_i32.h`
 - Declaration: `phaselis_mod_phase_unwrap_i32(uint32_t previous, uint32_t current, int32_t *delta);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Returns the unique shortest signed modular difference `current - previous` over the 32-bit phase circle. The exact antipode (`0x80000000`) is ambiguous and returns false; a null output also returns false. Failure leaves output unchanged.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_phase3_unbalance_q_experiment`
@@ -173,8 +172,7 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/rpm_from_ticks_q.h`
 - Declaration: `phaselis_rpm_from_ticks_q(uint32_t timer_hz, uint32_t period_ticks, uint32_t counts_per_revolution, uint32_t *rpm_q16);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Computes Q16 RPM as `timer_hz * 60 * 65536 / (period_ticks * counts_per_revolution)` with nearest-even rounding. Requires nonzero period and counts-per-revolution and a nonnull result. Returns false if the rounded value exceeds uint32; output is unchanged on failure.
 - Direct test source(s): `tests/rpm_from_ticks_q_test.c`
 
 ## `phaselis_sector_angle_center_q`
@@ -189,8 +187,7 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/sector_quantize_q.h`
 - Declaration: `phaselis_sector_quantize_q(uint32_t phase_turns_q0_32, uint32_t sector_count, uint32_t *sector_index);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Selects the nearest of `sector_count` equal Q0.32-turn sectors. Halfway ties round toward increasing phase; the seam result equal to `sector_count` wraps to index zero. Requires nonzero count and nonnull output; invalid calls preserve output.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_sine_lut_interp_q`
@@ -204,24 +201,21 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/stepper_steps_from_angle_i32.h`
 - Declaration: `phaselis_stepper_steps_from_angle_i32(int32_t angle_q16_16_degrees,uint32_t steps_per_revolution,int32_t *steps);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Converts signed Q16.16 degrees to signed whole steps using `angle * steps_per_revolution / (360 * 65536)` and nearest-even rounding. Requires nonzero steps-per-revolution and nonnull output. Returns false if the rounded result cannot fit int32; failure preserves output.
 - Direct test source(s): `tests/stepper_steps_from_angle_i32_driver.c`
 
 ## `phaselis_stepper_stop_distance_steps_u32`
 
 - Header: `include/phaselis/stepper_stop_distance_steps_u32.h`
 - Declaration: `phaselis_stepper_stop_distance_steps_u32(int32_t velocity_q16_16_steps_per_s, int32_t deceleration_q16_16_steps_per_s2, uint32_t *steps);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Returns the conservative ceiling of `velocity^2 / (2 * deceleration)` in whole steps, interpreting velocity and deceleration as Q16.16 steps/s and steps/s^2. Zero velocity returns zero even for nonpositive deceleration. For nonzero velocity, deceleration must be positive; null output, invalid deceleration, or a result above uint32 returns false without changing output.
 - Direct test source(s): `tests/stepper_stop_distance_steps_u32_compare_composition.c`
 
 ## `phaselis_tick_to_phase_q`
 
 - Header: `include/phaselis/tick_to_phase_q.h`
 - Declaration: `phaselis_tick_to_phase_q(uint32_t tick, uint32_t ticks_per_cycle, uint32_t *phase_q0_32);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Maps a valid tick in `[0, ticks_per_cycle)` to an unsigned Q0.32 turn phase by computing `ceil(tick * 2^32 / ticks_per_cycle)`. Requires nonzero cycle length and nonnull output; invalid inputs return false without changing output. This implementation uses ceiling quantization.
 - Direct test source(s): `tests/tick_to_phase_q_test_exhaustive.c`
 
 ## `phaselis_tilt_angle_q`
@@ -236,6 +230,5 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 
 - Header: `include/phaselis/time_since_timestamp_u64.h`
 - Declaration: `phaselis_time_since_timestamp_u64(uint64_t now, uint64_t timestamp, uint64_t *age);`
-- Documented contract: No additional mathematical contract is published in this header.
-- Error details not stated by the header remain unspecified; consult the implementation and tests before relying on edge behavior.
+- Stores ordinary nonwrapping elapsed age `now - timestamp`. A future timestamp or null output returns false without writing. This is absolute uint64 timestamp arithmetic, not modular timer-wrap recovery.
 - Direct test source(s): `tests/time_since_timestamp_u64_test_basic.c`
