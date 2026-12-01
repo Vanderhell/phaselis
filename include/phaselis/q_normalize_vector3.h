@@ -1,5 +1,5 @@
-#ifndef PHASELIS_Q_NORMALIZE_VECTOR3_EXPERIMENT_H
-#define PHASELIS_Q_NORMALIZE_VECTOR3_EXPERIMENT_H
+#ifndef PHASELIS_Q_NORMALIZE_VECTOR3_H
+#define PHASELIS_Q_NORMALIZE_VECTOR3_H
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -13,4 +13,4 @@ bool phaselis_q_normalize_vector3(int32_t x,int32_t y,int32_t z,int32_t *x_q15,i
 }
 #endif
 
-#endif /* PHASELIS_Q_NORMALIZE_VECTOR3_EXPERIMENT_H */
+#endif /* PHASELIS_Q_NORMALIZE_VECTOR3_H */

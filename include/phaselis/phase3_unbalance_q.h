@@ -1,5 +1,5 @@
-#ifndef PHASELIS_PHASE3_UNBALANCE_Q_EXPERIMENT_H
-#define PHASELIS_PHASE3_UNBALANCE_Q_EXPERIMENT_H
+#ifndef PHASELIS_PHASE3_UNBALANCE_Q_H
+#define PHASELIS_PHASE3_UNBALANCE_Q_H
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -15,4 +15,4 @@ bool phaselis_phase3_unbalance_q(uint32_t phase_a, uint32_t phase_b,
 }
 #endif
 
-#endif /* PHASELIS_PHASE3_UNBALANCE_Q_EXPERIMENT_H */
+#endif /* PHASELIS_PHASE3_UNBALANCE_Q_H */

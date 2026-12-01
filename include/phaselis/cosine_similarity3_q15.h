@@ -1,5 +1,5 @@
-#ifndef PHASELIS_COSINE_SIMILARITY3_Q15_EXPERIMENT_H
-#define PHASELIS_COSINE_SIMILARITY3_Q15_EXPERIMENT_H
+#ifndef PHASELIS_COSINE_SIMILARITY3_Q15_H
+#define PHASELIS_COSINE_SIMILARITY3_Q15_H
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -15,4 +15,4 @@ bool phaselis_cosine_similarity3_q15(int32_t ax,int32_t ay,int32_t az,
 }
 #endif
 
-#endif /* PHASELIS_COSINE_SIMILARITY3_Q15_EXPERIMENT_H */
+#endif /* PHASELIS_COSINE_SIMILARITY3_Q15_H */
