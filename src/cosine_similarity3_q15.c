@@ -1,5 +1,5 @@
-#include <phaselis/cosine_similarity3_q15_experiment.h>
-#include <phaselis/q_normalize_vector3_experiment.h>
+#include <phaselis/cosine_similarity3_q15.h>
+#include <phaselis/q_normalize_vector3.h>
 #include <stddef.h>
 
 static int32_t divide_q15_round_even(int64_t numerator)
@@ -15,7 +15,7 @@ static int32_t divide_q15_round_even(int64_t numerator)
     return negative ? -(int32_t)quotient : (int32_t)quotient;
 }
 
-bool phaselis_cosine_similarity3_q15_experiment(int32_t ax,int32_t ay,int32_t az,
+bool phaselis_cosine_similarity3_q15(int32_t ax,int32_t ay,int32_t az,
                                           int32_t bx,int32_t by,int32_t bz,
                                           int32_t *cosine_q15)
 {
@@ -23,8 +23,8 @@ bool phaselis_cosine_similarity3_q15_experiment(int32_t ax,int32_t ay,int32_t az
     int64_t dot;
     if (cosine_q15 == NULL || (ax==0 && ay==0 && az==0) ||
         (bx==0 && by==0 && bz==0)) return false;
-    if (!phaselis_q_normalize_vector3_experiment(ax,ay,az,&aqx,&aqy,&aqz) ||
-        !phaselis_q_normalize_vector3_experiment(bx,by,bz,&bqx,&bqy,&bqz)) return false;
+    if (!phaselis_q_normalize_vector3(ax,ay,az,&aqx,&aqy,&aqz) ||
+        !phaselis_q_normalize_vector3(bx,by,bz,&bqx,&bqy,&bqz)) return false;
     dot=(int64_t)aqx*bqx+(int64_t)aqy*bqy+(int64_t)aqz*bqz;
     {
         int32_t result=divide_q15_round_even(dot);

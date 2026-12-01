@@ -12,7 +12,7 @@ Phaselis groups operations that map values onto periodic angular or phase domain
 
 ## Vectors, complex values, and quaternions
 
-`bearing2_q`, `q_hypot3`, vector normalization, tilt, complex rotation/phase conversion, and quaternion normalization work on caller-provided fixed-point values. Their scale and approximation details are documented per API; experimental suffixes are retained where their validation/contract status is not fully resolved.
+`bearing2_q`, `q_hypot3`, vector normalization, tilt, complex rotation/phase conversion, and quaternion normalization work on caller-provided fixed-point values. Their fixed-point scales, rounding behavior and approximation limitations are described in the API reference.
 
 ## Motion and timing
 

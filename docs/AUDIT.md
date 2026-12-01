@@ -29,3 +29,9 @@ No mathematical production algorithm change was made in this continuation. No re
 - GitHub Actions on the final commit: pending.
 - Post-relocation GCC, Clang (Windows GNU target), and MSVC Debug/Release each execute 86/86 tests successfully.
 - Full independent per-API contract review and broad differential suites: incomplete.
+
+## Product API naming migration
+
+The cosine-similarity, three-phase unbalance, and 3D vector-normalization APIs use product names without research-state suffixes. CMake archived-test symbol mappings and direct tests were updated to call the renamed symbols. Production arithmetic bodies were not altered.
+
+- Current naming revision: MSVC 19.42.34444.0 strict Debug and Release, **89/89 CTest PASS** in each configuration, with archived oracle tests enabled.

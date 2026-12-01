@@ -1,11 +1,11 @@
-#include <phaselis/phase3_unbalance_q_experiment.h>
+#include <phaselis/phase3_unbalance_q.h>
 
 static uint64_t magnitude_i64(int64_t value)
 {
     return (uint64_t)(value < 0 ? -value : value);
 }
 
-bool phaselis_phase3_unbalance_q_experiment(uint32_t phase_a, uint32_t phase_b,
+bool phaselis_phase3_unbalance_q(uint32_t phase_a, uint32_t phase_b,
                                       uint32_t phase_c, uint32_t *out_q16)
 {
     const uint64_t sum = (uint64_t)phase_a + phase_b + phase_c;

@@ -81,10 +81,10 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 - Finds the minimum-width circular arc containing 1..64 signed Q16.16 radian codes, using period 411775 raw codes. Returns start/end on the selected forward arc and its raw-code width; equal-width choices use the smallest signed start. Null pointers or invalid count return false without changing the result.
 - Direct test source(s): `tests/circular_span_min_q_driver.c`, `tests/circular_span_min_q_test_properties.c`
 
-## `phaselis_cosine_similarity3_q15_experiment`
+## `phaselis_cosine_similarity3_q15`
 
-- Header: `include/phaselis/cosine_similarity3_q15_experiment.h`
-- Declaration: `phaselis_cosine_similarity3_q15_experiment(int32_t ax,int32_t ay,int32_t az, int32_t bx,int32_t by,int32_t bz, int32_t *cosine_q15);`
+- Header: `include/phaselis/cosine_similarity3_q15.h`
+- Declaration: `phaselis_cosine_similarity3_q15(int32_t ax,int32_t ay,int32_t az, int32_t bx,int32_t by,int32_t bz, int32_t *cosine_q15);`
 - Computes a Q15 cosine estimate for two nonzero int32 3D vectors by normalizing both to Q15, taking the dot product, and clamping the result to `[-32768, 32768]`. A null output, zero vector, or failed normalization returns false without writing output. Accuracy is limited by the intermediate Q15 normalization; no global error bound is claimed.
 - Direct test source(s): `tests/direct_api_edges.c`
 
@@ -124,10 +124,10 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 - Returns the unique shortest signed modular difference `current - previous` over the 32-bit phase circle. The exact antipode (`0x80000000`) is ambiguous and returns false; a null output also returns false. Failure leaves output unchanged.
 - Direct test source(s): `tests/direct_api_edges.c`
 
-## `phaselis_phase3_unbalance_q_experiment`
+## `phaselis_phase3_unbalance_q`
 
-- Header: `include/phaselis/phase3_unbalance_q_experiment.h`
-- Declaration: `phaselis_phase3_unbalance_q_experiment(uint32_t phase_a, uint32_t phase_b, uint32_t phase_c, uint32_t *out_q16);`
+- Header: `include/phaselis/phase3_unbalance_q.h`
+- Declaration: `phaselis_phase3_unbalance_q(uint32_t phase_a, uint32_t phase_b, uint32_t phase_c, uint32_t *out_q16);`
 - Computes the maximum phase magnitude deviation fraction `max_i |3*phase_i - (a+b+c)| / (a+b+c)` as unsigned Q16.16 using nearest-even rounding. Requires nonzero total and nonnull output; invalid inputs return false without changing output. Inputs are unsigned magnitudes; the result is a ratio, not an angle.
 - Direct test source(s): `tests/direct_api_edges.c`
 
@@ -145,11 +145,11 @@ Callable public APIs: **31**. `phaselis_cpx_q` is a public value type, not a cal
 - Computes the nearest-even integer Euclidean norm `sqrt(x*x + y*y + z*z)` for same-scale signed int32 inputs. Returns false for a null output or if the rounded norm exceeds `INT32_MAX`; failure leaves output unchanged. Squaring and summation use widened unsigned intermediates.
 - Direct test source(s): `tests/direct_api_edges.c`
 
-## `phaselis_q_normalize_vector3_experiment`
+## `phaselis_q_normalize_vector3`
 
-- Header: `include/phaselis/q_normalize_vector3_experiment.h`
-- Declaration: `phaselis_q_normalize_vector3_experiment(int32_t x,int32_t y,int32_t z,int32_t *x_q15,int32_t *y_q15,int32_t *z_q15);`
-- Normalizes a nonzero signed int32 3D vector to three Q15 components using widened integer norm and nearest-even component division. Requires three nonnull, pairwise-distinct output pointers; invalid pointers, zero input, or failed intermediate calculation return false without writes. The current API is explicitly marked experimental; its observed component accuracy is corpus-dependent and no global error bound is claimed.
+- Header: `include/phaselis/q_normalize_vector3.h`
+- Declaration: `phaselis_q_normalize_vector3(int32_t x,int32_t y,int32_t z,int32_t *x_q15,int32_t *y_q15,int32_t *z_q15);`
+- Normalizes a nonzero signed int32 3D vector to three Q15 components using widened integer norm and nearest-even component division. Requires three nonnull, pairwise-distinct output pointers; invalid pointers, zero input, or failed intermediate calculation return false without writes. The implementation uses fixed-point integer arithmetic; no global component-error bound is claimed.
 - Direct test source(s): `tests/direct_api_edges.c`
 
 ## `phaselis_quat_normalize_q`

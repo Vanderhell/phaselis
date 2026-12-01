@@ -25,16 +25,16 @@ set(PHASELIS_SOURCES
     src/bezier_tangent2_q.c
     src/bezier_tangent3_q.c
     src/circular_span_min_q.c
-    src/cosine_similarity3_q15_experiment.c
+    src/cosine_similarity3_q15.c
     src/cpx_from_polar_q.c
     src/cpx_phase_unwrap_q.c
     src/cpx_rotate_q.c
     src/dds_index_to_phase_u32.c
     src/mod_phase_unwrap_i32.c
-    src/phase3_unbalance_q_experiment.c
+    src/phase3_unbalance_q.c
     src/q_div_round_even.c
     src/q_hypot3.c
-    src/q_normalize_vector3_experiment.c
+    src/q_normalize_vector3.c
     src/quat_normalize_q.c
     src/rpm_from_ticks_q.c
     src/sector_angle_center_q.c
@@ -166,7 +166,8 @@ if(PHASELIS_BUILD_TESTS)
       pc_bezier_tangent3_q=phaselis_bezier_tangent3_q
       pc_circular_span_min_q=phaselis_circular_span_min_q
       pc_circular_span_min_q_result=phaselis_circular_span_min_q_result
-      pc_cosine_similarity3_q15_experiment=phaselis_cosine_similarity3_q15_experiment
+      pc_cosine_similarity3_q15=phaselis_cosine_similarity3_q15
+      pc_cosine_similarity3_q15_experiment=phaselis_cosine_similarity3_q15
       pc_cpx_from_polar_q=phaselis_cpx_from_polar_q
       pc_cpx_phase_unwrap_q=phaselis_cpx_phase_unwrap_q
       pc_cpx_phase_unwrap_state_q=phaselis_cpx_phase_unwrap_state_q
@@ -174,10 +175,12 @@ if(PHASELIS_BUILD_TESTS)
       pc_cpx_rotate_q=phaselis_cpx_rotate_q
       pc_dds_index_to_phase_u32=phaselis_dds_index_to_phase_u32
       pc_mod_phase_unwrap_i32=phaselis_mod_phase_unwrap_i32
-      pc_phase3_unbalance_q_experiment=phaselis_phase3_unbalance_q_experiment
+      pc_phase3_unbalance_q=phaselis_phase3_unbalance_q
+      pc_phase3_unbalance_q_experiment=phaselis_phase3_unbalance_q
       pc_q_div_round_even=phaselis_q_div_round_even
       pc_q_hypot3=phaselis_q_hypot3
-      pc_q_normalize_vector3_experiment=phaselis_q_normalize_vector3_experiment
+      pc_q_normalize_vector3=phaselis_q_normalize_vector3
+      pc_q_normalize_vector3_experiment=phaselis_q_normalize_vector3
       pc_quat_normalize_q=phaselis_quat_normalize_q
       pc_rpm_from_ticks_q=phaselis_rpm_from_ticks_q
       pc_sector_angle_center_q=phaselis_sector_angle_center_q

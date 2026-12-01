@@ -53,3 +53,11 @@ No full independent mathematical audit or 100,000-case differential suite has be
 ### Current continuation validation: complex rotation
 
 `tests/cpx_rotate_q_differential.c` directly checks the Phaselis CORDIC rotation with 100,000 fixed-seed full-int32 complex vectors, signed-boundary combinations, nine phase landmarks, in-place aliasing, NULL inputs, and output preservation on failure. The independent long-double sine/cosine oracle observed at most 64 component codes of error; that threshold is measured on this corpus, not a proven global bound. The test is enabled in CMake/CTest and links libm only for the test executable on Unix. GCC 16.1 strict C99 Release passed the full current suite, 89/89 CTest entries (30.32 s).
+
+## Product API naming migration
+
+Three previously validated vector/phase APIs had research-state suffixes removed from public symbols, headers and implementation filenames. Their production function bodies were preserved. Current revision is being revalidated after this source-level rename; earlier host and hardware evidence applies to the validated algorithms and is recorded separately above.
+
+### Current product API rename validation
+
+After renaming the cosine-similarity, phase-unbalance and 3D vector-normalization APIs, MSVC 19.42.34444.0, Visual Studio 2022 x64, strict warnings passed **89/89 CTest in Debug** and **89/89 CTest in Release**. Preserved module tests remain enabled and mapped to the product symbols. This is host validation of the current naming/source revision; it is not a new hardware run.

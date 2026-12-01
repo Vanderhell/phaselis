@@ -1,13 +1,13 @@
 #include <phaselis/bearing2_q.h>
-#include <phaselis/cosine_similarity3_q15_experiment.h>
+#include <phaselis/cosine_similarity3_q15.h>
 #include <phaselis/cpx_q.h>
 #include <phaselis/cpx_rotate_q.h>
 #include <phaselis/dds_index_to_phase_u32.h>
 #include <phaselis/mod_phase_unwrap_i32.h>
-#include <phaselis/phase3_unbalance_q_experiment.h>
+#include <phaselis/phase3_unbalance_q.h>
 #include <phaselis/q_div_round_even.h>
 #include <phaselis/q_hypot3.h>
-#include <phaselis/q_normalize_vector3_experiment.h>
+#include <phaselis/q_normalize_vector3.h>
 #include <phaselis/quat_normalize_q.h>
 #include <phaselis/sector_angle_center_q.h>
 #include <phaselis/sector_quantize_q.h>
@@ -39,9 +39,9 @@ int main(void)
     CHECK(!phaselis_bearing2_q(0, 0, 1, 1, NULL));
 
     i32 = -1;
-    CHECK(phaselis_cosine_similarity3_q15_experiment(1, 0, 0, 2, 0, 0, &i32));
+    CHECK(phaselis_cosine_similarity3_q15(1, 0, 0, 2, 0, 0, &i32));
     CHECK(i32 == 32768);
-    CHECK(!phaselis_cosine_similarity3_q15_experiment(0, 0, 0, 1, 0, 0, &i32));
+    CHECK(!phaselis_cosine_similarity3_q15(0, 0, 0, 1, 0, 0, &i32));
 
     CHECK(phaselis_cpx_rotate_q(&input, 0, &output));
     CHECK(output.real >= 999 && output.real <= 1001);
@@ -62,7 +62,7 @@ int main(void)
     CHECK(i32 == 32);
 
     u32 = UINT32_MAX;
-    CHECK(phaselis_phase3_unbalance_q_experiment(100, 100, 100, &u32));
+    CHECK(phaselis_phase3_unbalance_q(100, 100, 100, &u32));
     CHECK(u32 == 0);
 
     i32 = 0;
@@ -80,7 +80,7 @@ int main(void)
     CHECK(i32 == 71);
 
     x = y = z = 0;
-    CHECK(phaselis_q_normalize_vector3_experiment(3, 4, 0, &x, &y, &z));
+    CHECK(phaselis_q_normalize_vector3(3, 4, 0, &x, &y, &z));
     CHECK(x >= 19660 && x <= 19661);
     CHECK(y >= 26213 && y <= 26215);
     CHECK(z == 0);
