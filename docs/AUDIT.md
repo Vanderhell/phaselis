@@ -1,37 +1,43 @@
-# Audit register
+# Audit summary
 
-## Scope
+## Public interface
 
-- Current callable public API inventory: **31** functions in `include/phaselis/`.
-- Public non-callable value type: `phaselis_cpx_q`.
-- Direct enabled test calls located: **31/31**.
-- Current revision ESP32-S3 coverage: **HW NOT VERIFIED**.
-- Historical module packages and test sources are preserved under `tests/oracle/legacy_modules/`; they are not production modules.
+- 31 callable C99 functions and one public complex-value type.
+- Direct automated calls cover 31/31 functions.
+- Public declarations are checked against production definitions.
+- Current ESP32-S3 API validation: **HW NOT VERIFIED**.
 
-The count is based on public declarations, checked against production definitions in `src/`; it does not use catalog package counts as an API count. Direct-call coverage is syntactic and enabled-test evidence, not proof of exhaustive semantic correctness. A normalized comparison against the prior committed source revision found implementation bodies unchanged for all 31 migrated callable APIs.
+Direct call coverage confirms that each entry point is exercised; it does not
+prove correctness for every input. Broad independent contract review remains
+incomplete.
 
-## Confirmed migration defects and corrections
+## Confirmed integration issues
 
-1. Repaired three complex-value public headers and the phase-unwrapping dependency to use self-contained installed namespaced headers.
-2. The generated `q_div_round_even.h` and `mod_phase_unwrap_i32.h` contained self-referential macros, invalid trailing guards and misplaced C++ linkage closes. Replaced both facades with self-contained headers and balanced `extern "C"` blocks.
-3. CMake used generic option names, production source globbing and lacked an installable namespaced package. It now has an explicit source list, `Phaselis::Phaselis`, library-specific options, install/export package files and optional tests.
-4. Previous CTest archive wiring did not provide compatibility symbol mappings after namespacing. The current configuration builds preserved module tests against the namespaced library and keeps them enabled.
+1. Three complex-value headers and the phase-unwrapping dependency were not
+   self-contained for installed use. Their includes and declarations were
+   corrected.
+2. Two generated headers contained self-referential macros, malformed guards,
+   and misplaced C++ linkage blocks. They were replaced with standalone public
+   declarations.
+3. CMake used generic options and source globbing and did not provide an
+   installable namespaced package. It now uses explicit sources, library-scoped
+   options, `Phaselis::Phaselis`, and install/export rules.
+4. Test linkage did not resolve test-only historical symbol names. The
+   applicable test targets now link against the public library symbols.
 
-No mathematical production algorithm change was made in this continuation. No reproduced production arithmetic defect is recorded.
+No production mathematics were changed. No reproduced numerical algorithm
+defect is recorded.
 
-## Validation status
+## Validation evidence
 
-- GCC 16.1.0 strict C99 Debug/Release: PASS, 86/86 CTest entries in each configuration.
-- Clang 22.1.8 Windows GNU target strict C99 Debug/Release: PASS, 86/86 each.
-- MSVC 19.42.34444 strict Debug/Release: PASS, 86/86 each.
-- Clang AddressSanitizer and UndefinedBehaviorSanitizer: PASS on all 24 root test programs, each linked against the full 31-unit library. Archived module tests were not included in the instrumented run.
-- Installed C and C++ `find_package(Phaselis)` consumers: PASS. Direct source integration for the quick-start module: PASS. Whole-archive link: PASS; 31 namespaced public symbols found.
-- GitHub Actions on the final commit: pending.
-- Post-relocation GCC, Clang (Windows GNU target), and MSVC Debug/Release each execute 86/86 tests successfully.
-- Full independent per-API contract review and broad differential suites: incomplete.
-
-## Product API naming migration
-
-The cosine-similarity, three-phase unbalance, and 3D vector-normalization APIs use product names without research-state suffixes. CMake archived-test symbol mappings and direct tests were updated to call the renamed symbols. Production arithmetic bodies were not altered.
-
-- Current naming revision: MSVC 19.42.34444.0 strict Debug and Release, **89/89 CTest PASS** in each configuration, with archived oracle tests enabled.
+- MSVC 19.42.34444, strict Debug and Release: 89/89 CTest entries passed in
+  each configuration.
+- GCC 16.1, strict C99 Release: 89/89 CTest entries passed.
+- GCC 16.1 and Clang 22.1.8 Debug/Release previously passed 86/86 entries;
+  those exact configurations have not been rerun with the 89-entry suite.
+- Clang AddressSanitizer and UndefinedBehaviorSanitizer passed 24 root test
+  programs. Other CTest programs were not part of that sanitizer run.
+- Installed C and C++ `find_package(Phaselis)` consumers, direct-source example
+  integration, and whole-archive linking passed in the recorded checks.
+- Full per-API mathematical review and broad differential tests remain
+  incomplete. Current ESP32-S3 validation is **HW NOT VERIFIED**.
