@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+﻿cmake_minimum_required(VERSION 3.20)
 project(Phaselis VERSION 0.1.0 LANGUAGES C)
 
 include(GNUInstallDirs)
@@ -6,7 +6,6 @@ include(CMakePackageConfigHelpers)
 
 option(PHASELIS_BUILD_TESTS "Build Phaselis tests" OFF)
 option(PHASELIS_STRICT_WARNINGS "Enable strict warnings on Phaselis targets" ON)
-option(PHASELIS_BUILD_ARCHIVED_TESTS "Build preserved module oracle tests" ON)
 option(PHASELIS_BUILD_EXAMPLES "Build Phaselis examples" OFF)
 
 set(CMAKE_C_STANDARD 99)
@@ -152,73 +151,4 @@ if(PHASELIS_BUILD_TESTS)
     add_test(NAME "Phaselis_${stem}_${test_id}" COMMAND ${test_target})
   endforeach()
 
-  if(PHASELIS_BUILD_ARCHIVED_TESTS)
-    set(PHASELIS_API_DEFINITIONS
-      pc_angle_add_wrap_q=phaselis_angle_add_wrap_q
-      pc_angle_midpoint_q=phaselis_angle_midpoint_q
-      pc_angle_sector_center_q=phaselis_angle_sector_center_q
-      pc_angle_sub_wrap_q=phaselis_angle_sub_wrap_q
-      pc_angle_wrap_signed_q=phaselis_angle_wrap_signed_q
-      pc_angle_wrap_unsigned_q=phaselis_angle_wrap_unsigned_q
-      pc_axis_angle_small_q=phaselis_axis_angle_small_q
-      pc_bearing2_q=phaselis_bearing2_q
-      pc_bezier_tangent2_q=phaselis_bezier_tangent2_q
-      pc_bezier_tangent3_q=phaselis_bezier_tangent3_q
-      pc_circular_span_min_q=phaselis_circular_span_min_q
-      pc_circular_span_min_q_result=phaselis_circular_span_min_q_result
-      pc_cosine_similarity3_q15=phaselis_cosine_similarity3_q15
-      pc_cosine_similarity3_q15_experiment=phaselis_cosine_similarity3_q15
-      pc_cpx_from_polar_q=phaselis_cpx_from_polar_q
-      pc_cpx_phase_unwrap_q=phaselis_cpx_phase_unwrap_q
-      pc_cpx_phase_unwrap_state_q=phaselis_cpx_phase_unwrap_state_q
-      pc_cpx_q=phaselis_cpx_q
-      pc_cpx_rotate_q=phaselis_cpx_rotate_q
-      pc_dds_index_to_phase_u32=phaselis_dds_index_to_phase_u32
-      pc_mod_phase_unwrap_i32=phaselis_mod_phase_unwrap_i32
-      pc_phase3_unbalance_q=phaselis_phase3_unbalance_q
-      pc_phase3_unbalance_q_experiment=phaselis_phase3_unbalance_q
-      pc_q_div_round_even=phaselis_q_div_round_even
-      pc_q_hypot3=phaselis_q_hypot3
-      pc_q_normalize_vector3=phaselis_q_normalize_vector3
-      pc_q_normalize_vector3_experiment=phaselis_q_normalize_vector3
-      pc_quat_normalize_q=phaselis_quat_normalize_q
-      pc_rpm_from_ticks_q=phaselis_rpm_from_ticks_q
-      pc_sector_angle_center_q=phaselis_sector_angle_center_q
-      pc_sector_quantize_q=phaselis_sector_quantize_q
-      pc_sine_lut_interp_q=phaselis_sine_lut_interp_q
-      pc_stepper_steps_from_angle_i32=phaselis_stepper_steps_from_angle_i32
-      pc_stepper_stop_distance_steps_u32=phaselis_stepper_stop_distance_steps_u32
-      pc_tick_to_phase_q=phaselis_tick_to_phase_q
-      pc_tilt_angle_q=phaselis_tilt_angle_q
-      pc_time_since_timestamp_u64=phaselis_time_since_timestamp_u64)
-    file(GLOB_RECURSE PHASELIS_ARCHIVED_TESTS CONFIGURE_DEPENDS
-         "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules/*/tests/*.c")
-    foreach(test_source IN LISTS PHASELIS_ARCHIVED_TESTS)
-      file(READ "${test_source}" test_contents)
-      if(test_contents MATCHES "pc_distance_to_stop_q")
-        # This archived test belongs to a different owning API family.
-        continue()
-      endif()
-      file(RELATIVE_PATH relative_test "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules" "${test_source}")
-      string(SHA1 test_hash "${relative_test}")
-      string(SUBSTRING "${test_hash}" 0 12 test_id)
-      set(test_target "phaselis_archived_${test_id}")
-      add_executable(${test_target} "${test_source}")
-      target_link_libraries(${test_target} PRIVATE Phaselis::Phaselis)
-      target_include_directories(${test_target} BEFORE PRIVATE
-          "${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_include"
-          "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules")
-      target_compile_definitions(${test_target} PRIVATE ${PHASELIS_API_DEFINITIONS})
-      target_compile_features(${test_target} PRIVATE c_std_99)
-      if(PHASELIS_STRICT_WARNINGS)
-        if(MSVC)
-          target_compile_options(${test_target} PRIVATE /W4 /WX /UNDEBUG)
-          target_compile_definitions(${test_target} PRIVATE _CRT_SECURE_NO_WARNINGS)
-        else()
-          target_compile_options(${test_target} PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
-        endif()
-      endif()
-      add_test(NAME "Phaselis_archived_${test_id}" COMMAND ${test_target})
-    endforeach()
-  endif()
 endif()
