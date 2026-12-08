@@ -17,5 +17,3 @@ Phaselis groups operations that map values onto periodic angular or phase domain
 ## Motion and timing
 
 Stepper conversion/stopping-distance, RPM-from-ticks, and timestamp-age APIs support motion-control calculations. The timestamp-age function uses ordinary non-wrapping `uint64_t` timestamps, not modular timer arithmetic.
-
-For exact signatures and public-header guarantees, see [API Reference](API_REFERENCE.md). Direct tests are not equivalent to full numerical oracle coverage; see [Testing](TESTING.md) and [Audit](AUDIT.md).
