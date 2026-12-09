@@ -1,5 +1,7 @@
+﻿void hw_trace_dump(void);
 #include <stdio.h>
 #include <stddef.h>
+#include "phaselis/cpx_from_polar_q.h"
 typedef int (*hw_test_fn)(void);
 typedef struct { const char *name; hw_test_fn run; } hw_test_case;
 int hw_test_0(void);
@@ -57,13 +59,27 @@ static const hw_test_case tests[] = {
 };
 void app_main(void) {
   unsigned passed=0u;
+  unsigned skipped=0u;
   const unsigned total=(unsigned)(sizeof(tests)/sizeof(tests[0]));
   printf("HW_RUNNING|total=%u\n",total);
   for(unsigned i=0u;i<total;++i){
+#ifdef HW_PROFILE_MODE
+    /* Million-case sweep remains in regular HW validation; profile bounded calls. */
+    if(i==5u){++skipped;continue;}
+#endif
     const int rc=tests[i].run();
     if(rc==0){++passed;printf("HW_TEST_PASS|index=%u|test=%s\n",i+1u,tests[i].name);}
     else printf("HW_FAIL|index=%u|test=%s|rc=%d\n",i+1u,tests[i].name,rc);
   }
-  if(passed==total) printf("PHASELIS_HW_ALL_PASS|passed=%u/%u|first_failed=0\n",passed,total);
+  {
+    phaselis_cpx_q result={0,0};
+    volatile int32_t sink=0;
+    for(unsigned i=0u;i<64u;++i)
+      (void)phaselis_cpx_from_polar_q(INT32_C(12000),i*UINT32_C(0x01000000),&result);
+    sink=result.real;
+    (void)sink;
+  }
+  if(passed+skipped==total) printf("PHASELIS_HW_ALL_PASS|passed=%u/%u|profile_skipped=%u|first_failed=0\n",passed,total,skipped);
   else printf("PHASELIS_HW_FAIL|passed=%u/%u\n",passed,total);
+  hw_trace_dump();
 }
