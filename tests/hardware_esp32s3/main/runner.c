@@ -1,4 +1,6 @@
-﻿void hw_trace_dump(void);
+#ifdef HW_PROFILE_MODE
+void hw_trace_dump(void);
+#endif
 #include <stdio.h>
 #include <stddef.h>
 #include "phaselis/cpx_from_polar_q.h"
@@ -81,5 +83,7 @@ void app_main(void) {
   }
   if(passed+skipped==total) printf("PHASELIS_HW_ALL_PASS|passed=%u/%u|profile_skipped=%u|first_failed=0\n",passed,total,skipped);
   else printf("PHASELIS_HW_FAIL|passed=%u/%u\n",passed,total);
+#ifdef HW_PROFILE_MODE
   hw_trace_dump();
+#endif
 }
