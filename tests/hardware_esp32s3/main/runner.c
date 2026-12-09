@@ -4,6 +4,14 @@ void hw_trace_dump(void);
 #include <stdio.h>
 #include <stddef.h>
 #include "phaselis/cpx_from_polar_q.h"
+#ifdef HW_PROFILE_MODE
+#include "phaselis/angle_add_wrap_q.h"
+#include "phaselis/angle_midpoint_q.h"
+#include "phaselis/angle_sub_wrap_q.h"
+#include "phaselis/angle_wrap_unsigned_q.h"
+#include "phaselis/axis_angle_small_q.h"
+#include "phaselis/stepper_steps_from_angle_i32.h"
+#endif
 typedef int (*hw_test_fn)(void);
 typedef struct { const char *name; hw_test_fn run; } hw_test_case;
 int hw_test_0(void);
@@ -66,8 +74,8 @@ void app_main(void) {
   printf("HW_RUNNING|total=%u\n",total);
   for(unsigned i=0u;i<total;++i){
 #ifdef HW_PROFILE_MODE
-    /* Million-case sweep remains in regular HW validation; profile bounded calls. */
-    if(i==5u){++skipped;continue;}
+    ++skipped;
+    continue;
 #endif
     const int rc=tests[i].run();
     if(rc==0){++passed;printf("HW_TEST_PASS|index=%u|test=%s\n",i+1u,tests[i].name);}
@@ -81,8 +89,29 @@ void app_main(void) {
     sink=result.real;
     (void)sink;
   }
-  if(passed+skipped==total) printf("PHASELIS_HW_ALL_PASS|passed=%u/%u|profile_skipped=%u|first_failed=0\n",passed,total,skipped);
+#ifdef HW_PROFILE_MODE
+  {
+    const int32_t axis[3]={INT32_C(1073741824),0,0};
+    int32_t quaternion[4]={0,0,0,0},sum=0,difference=0,wrapped=0,midpoint=0,steps=0;
+    volatile uint32_t sink=0u;
+    for(unsigned i=0u;i<64u;++i){
+      (void)phaselis_angle_add_wrap_q((int32_t)i*1000,INT32_C(20000),&sum);
+      (void)phaselis_angle_sub_wrap_q((int32_t)i*1000,INT32_C(20000),&difference);
+      (void)phaselis_angle_wrap_unsigned_q((int32_t)i*1000,&wrapped);
+      (void)phaselis_angle_midpoint_q((int32_t)i*1000,INT32_C(20000),&midpoint);
+      (void)phaselis_axis_angle_small_q(axis,INT32_C(300),quaternion);
+      (void)phaselis_stepper_steps_from_angle_i32(INT32_C(5898240),UINT32_C(200),&steps);
+      sink^=(uint32_t)sum^(uint32_t)difference^(uint32_t)wrapped^(uint32_t)midpoint^(uint32_t)steps^(uint32_t)quaternion[0];
+    }
+    (void)sink;
+  }
+#endif
+#ifdef HW_PROFILE_MODE
+  printf("PHASELIS_PROFILE_CALLS_DONE|skipped_correctness=%u/%u\n",skipped,total);
+#else
+  if(passed==total) printf("PHASELIS_HW_ALL_PASS|passed=%u/%u|first_failed=0\n",passed,total);
   else printf("PHASELIS_HW_FAIL|passed=%u/%u\n",passed,total);
+#endif
 #ifdef HW_PROFILE_MODE
   hw_trace_dump();
 #endif

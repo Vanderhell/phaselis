@@ -16,13 +16,13 @@ The uninstrumented validation link map attributes **6351 bytes of linked flash s
 
 | Public API | Calls | Mean cycles | Minimum | Maximum |
 |---|---:|---:|---:|---:|
-| `phaselis_angle_add_wrap_q` | 0 | NOT EXERCISED | — | — |
-| `phaselis_angle_midpoint_q` | 0 | NOT EXERCISED | — | — |
+| `phaselis_angle_add_wrap_q` | 64 | 147 | 137 | 791 |
+| `phaselis_angle_midpoint_q` | 64 | 825 | 799 | 2319 |
 | `phaselis_angle_sector_center_q` | 132929 | 247 | 42 | 1718 |
-| `phaselis_angle_sub_wrap_q` | 0 | NOT EXERCISED | — | — |
+| `phaselis_angle_sub_wrap_q` | 64 | 145 | 135 | 804 |
 | `phaselis_angle_wrap_signed_q` | 3200011 | 133 | 132 | 1567 |
-| `phaselis_angle_wrap_unsigned_q` | 0 | NOT EXERCISED | — | — |
-| `phaselis_axis_angle_small_q` | 0 | NOT EXERCISED | — | — |
+| `phaselis_angle_wrap_unsigned_q` | 64 | 58 | 51 | 509 |
+| `phaselis_axis_angle_small_q` | 64 | 7945 | 7757 | 18203 |
 | `phaselis_bearing2_q` | 310011 | 14314 | 37 | 17909 |
 | `phaselis_bezier_tangent2_q` | 4725 | 293 | 291 | 1965 |
 | `phaselis_bezier_tangent3_q` | 7226 | 302 | 299 | 2205 |
@@ -42,7 +42,7 @@ The uninstrumented validation link map attributes **6351 bytes of linked flash s
 | `phaselis_sector_angle_center_q` | 1 | 324 | 324 | 324 |
 | `phaselis_sector_quantize_q` | 1 | 616 | 616 | 616 |
 | `phaselis_sine_lut_interp_q` | 100019 | 87 | 41 | 1992 |
-| `phaselis_stepper_steps_from_angle_i32` | 0 | NOT EXERCISED | — | — |
+| `phaselis_stepper_steps_from_angle_i32` | 64 | 137 | 108 | 1976 |
 | `phaselis_stepper_stop_distance_steps_u32` | 362246 | 206 | 40 | 1713 |
 | `phaselis_tick_to_phase_q` | 2096133 | 235 | 37 | 1711 |
 | `phaselis_tilt_angle_q` | 10008 | 16013 | 46 | 20954 |
